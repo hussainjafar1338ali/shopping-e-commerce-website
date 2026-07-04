@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply font-body text-ivory; background-color: #0B0F19; }
+
+::selection { background: #8B5CF6; color: #fff; }
+
+/* Visible keyboard focus everywhere - accessibility floor */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid #8B5CF6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-utility { font-family: 'Poppins', sans-serif; }
+
+/* Gradient text - replaces old solid gold-text */
+.gold-text,
+.gradient-text {
+  background: linear-gradient(135deg, #6C8CFF, #8B5CF6 55%, #22D3EE);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass surfaces */
+.glass {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: border-color .35s ease, transform .35s ease, box-shadow .35s ease;
+}
+.glass-card:hover {
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 40px -12px rgba(124, 108, 255, 0.45);
+}
+
+/* Gradient border wrapper: put content in a child with a solid bg */
+.gradient-border {
+  position: relative;
+  background: linear-gradient(135deg, #3E6DF5, #8B5CF6 55%, #22D3EE);
+  padding: 1px;
+  border-radius: 1rem;
+}
+.gradient-border > * { border-radius: calc(1rem - 1px); }
+
+.btn-gradient {
+  background: linear-gradient(135deg, #3E6DF5, #8B5CF6 55%, #22D3EE);
+  background-size: 200% 200%;
+  color: #fff;
+  transition: background-position .5s ease, transform .2s ease, box-shadow .3s ease;
+}
+.btn-gradient:hover {
+  background-position: 100% 0%;
+  box-shadow: 0 0 30px -6px rgba(124, 108, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Thin premium scrollbar for the rest of the app */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0B0F19; }
+::-webkit-scrollbar-thumb { background: #2A3050; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #3E6DF5; }
+
+/* Shimmer skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, #101426 25%, #1c2140 37%, #101426 63%);
+  background-size: 700px 100%;
+  animation: shimmer 1.8s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
